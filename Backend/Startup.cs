@@ -30,9 +30,9 @@ namespace HR
             var muxer = ConnectionMultiplexer.Connect(
                new ConfigurationOptions
                {
-                   EndPoints = { { "redis-11433.c300.eu-central-1-1.ec2.cloud.redislabs.com", 11433 } },
-                   User = "default",
-                   Password = "LzNUKmRZrOp12xTikAXCLdYGiQTwvAMp"
+                   EndPoints = { { Configuration["Redis:Host"], Configuration.GetValue<int>("Redis:Port") } },
+                   User = Configuration["Redis:User"],
+                   Password = Configuration["Redis:Password"]
                });
 
            
@@ -51,9 +51,9 @@ namespace HR
 
             //Do ovde
 
-            const string uri = "neo4j+s://b6e9a333.databases.neo4j.io";
-            const string user = "neo4j";
-            const string password = "C4GJvavRADsgwkpfS_HYnmP_PGjBevmjoL8NMHI1jcI";
+            var uri = Configuration["Neo4j:Uri"];
+            var user = Configuration["Neo4j:User"];
+            var password = Configuration["Neo4j:Password"];
             services.AddCors(options =>
             {
                 options.AddPolicy("CORS", policy =>

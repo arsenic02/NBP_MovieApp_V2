@@ -117,7 +117,19 @@ When a user with a **public** list adds a movie, a message is appended to that u
 
 Backend configuration (CORS origins, ports) lives in `Backend/appsettings.json`, `Backend/appsettings.Development.json` and `Backend/Properties/launchSettings.json`.
 
-> **Note:** the Redis and Neo4j endpoints and passwords are currently hard-coded in `Backend/Startup.cs`. See the *Known issues* section below — these should be moved to configuration / environment variables / user secrets before this is shared or deployed.
+The Neo4j and Redis connection details are kept out of source control with [.NET User Secrets](https://learn.microsoft.com/aspnet/core/security/app-secrets). Set them once from the `Backend` folder:
+
+```powershell
+dotnet user-secrets set "Redis:Host" "<your-redis-host>"
+dotnet user-secrets set "Redis:Port" "11433"
+dotnet user-secrets set "Redis:User" "default"
+dotnet user-secrets set "Redis:Password" "<your-redis-password>"
+dotnet user-secrets set "Neo4j:Uri" "neo4j+s://<your-instance>.databases.neo4j.io"
+dotnet user-secrets set "Neo4j:User" "neo4j"
+dotnet user-secrets set "Neo4j:Password" "<your-neo4j-password>"
+```
+
+The `UserSecretsId` used to locate the secret store is declared in `Backend/HR.csproj`.
 
 ---
 
