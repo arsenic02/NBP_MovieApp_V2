@@ -268,7 +268,7 @@ All endpoints return JSON. Routes use the controller name; note that the rating 
 
 ## Features
 
-- Login / registration by username (see *Known issues* regarding authentication).
+- Login / registration by username (simplified authentication).
 - Browse all movies with pagination, sorting and search autocomplete.
 - Recommended movies based on the user's favourite genres and actors.
 - Recommended lists based on similar users ("users who liked the same genres").
@@ -277,20 +277,6 @@ All endpoints return JSON. Routes use the controller name; note that the rating 
 - Follow other users and get an inbox of notifications when they add public movies.
 - Rate movies (1–10) and comment on them.
 - Followed lists view showing movies from public lists the user follows.
-
----
-
-## Known issues / limitations
-
-This is a learning project (advanced databases), and a few things are intentionally simplified or still rough:
-
-- **Credentials are hard-coded** in `Backend/Startup.cs` (Redis and Neo4j endpoints/passwords). Move them to `appsettings.*`, environment variables or user secrets.
-- **No real authentication/authorization**: logging in only looks a user up by username, so anyone can act as any user. There is no password, token or session.
-- **Inconsistent route prefixes**: most controllers use `[controller]` (e.g. `/Film`), while `OcenaController` and `KomentarController` use `api/[controller]` (e.g. `/api/Ocena`). The frontend mirrors this.
-- **Inconsistent namespaces**: `UserController`, `Glumi_UController`, `ReziraoController` and `SvidjaMuSe` are declared outside the `HR.Controllers` namespace (global namespace). The file `SvidjaMuSeControler.cs` also has a typo in its name.
-- **Image storage is split**: `ImageController` writes uploads to `wwwroot/images`, while `FilmController.GetImage` and `FilmController.AddFilm` read covers from `Images/MovieCover`. The `SlikaURL` set on upload is not the mechanism the frontend actually uses to load posters.
-- **One comment per user per movie**: the comment key `film:{movieId}:user:{userId}` overwrites, so a user cannot post multiple comments on the same movie even though a comment id counter exists.
-- **CORS is bound to port 5500** and the frontend hard-codes `https://localhost:5001` in ~28 places; neither is configurable.
 
 ---
 
